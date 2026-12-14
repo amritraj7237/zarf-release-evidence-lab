@@ -59,4 +59,22 @@ What this shows:
 
 Method: anonymous registry API, 14 Dec 2026. A missing tag counts as "none".
 
+## 4. Index-only signatures, seen from inside the cluster
+
+[scripts/04-index-only-pilot.sh](scripts/04-index-only-pilot.sh) looks at which digest actually runs after Zarf deploys an image that is signed only at the index.
+
+| Image | Signed digest (index) | Digest running in the cluster | Log |
+|---|---|---|---|
+| Zarf agent v1.1.0 (deployed by `zarf init`) | `sha256:b993003e…` | `sha256:cbc449bb…` (linux/amd64 manifest) | [14](evidence/14-agent-running-digest.log) |
+| Scorecard v5.7.0 (packaged and deployed with Zarf; the Job prints `GitVersion: v5.7.0`) | `sha256:70b14bcf…` | `sha256:69be4ad6…` (linux/amd64 manifest) | [16](evidence/16-scorecard-package.log) |
+
+`cosign verify` (v3.1.6, [scripts/05-cosign-checks.sh](scripts/05-cosign-checks.sh)):
+
+| Image | At the index digest | At the running linux/amd64 digest | Log |
+|---|---|---|---|
+| Scorecard v5.7.0 | **Verified** (identity `^https://github.com/ossf/scorecard/`, GitHub Actions issuer) | `no signatures found` | [17](evidence/17-scorecard-cosign.log) |
+| Zarf agent v1.1.0 | not verified: cosign reported `failed to verify log inclusion: transparency log certificate does not match`. I have not worked out the cause yet, so I draw no conclusion from it | `no signatures found` | [15](evidence/15-agent-cosign.log) |
+
+In both cases the pod runs the platform manifest, and the upstream signature is attached only to the index, which the package does not contain. An operator who checks the running digest finds nothing to verify. Proving that the running digest belongs to the signed release takes the index bytes plus the index signature: ZEP-0080's index-evidence artifact.
+
 Related work: the index-evidence discussion on [zarf-dev/proposals#81](https://github.com/zarf-dev/proposals/pull/81), including a BOMHort pilot by antcybersec.

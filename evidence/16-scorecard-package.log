@@ -1,0 +1,102 @@
+$ zarf package create scorecard-pilot --confirm --no-color
+2026-12-14 19:34:58 WRN v1alpha1 packages are deprecated and do not have long-term support in Zarf v1.0; migrate to zarf.dev/v1beta1. See the migration guide: https://docs.zarf.dev/best-practices/v1alpha1-to-v1beta1/ package=scorecard-pilot
+2026-12-14 19:34:58 INF assembling package path=scorecard-pilot
+2026-12-14 19:34:58 INF fetching info for images count=1 destination=/tmp/zarf-932085299/images
+2026-12-14 19:35:03 INF pulling images count=1
+2026-12-14 19:35:03 INF saving image name=ghcr.io/ossf/scorecard:v5.7.0 size=35.30 MBs count=1/1
+2026-12-14 19:35:08 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=1.1% remaining=34.92 MBs
+2026-12-14 19:35:11 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=4.0% remaining=33.88 MBs
+2026-12-14 19:35:16 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=5.4% remaining=33.40 MBs
+2026-12-14 19:35:21 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=7.2% remaining=32.76 MBs
+2026-12-14 19:35:26 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=13.4% remaining=30.57 MBs
+2026-12-14 19:35:31 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=18.6% remaining=28.74 MBs
+2026-12-14 19:35:36 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=24.3% remaining=26.71 MBs
+2026-12-14 19:35:40 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=30.2% remaining=24.65 MBs
+2026-12-14 19:35:45 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=33.9% remaining=23.35 MBs
+2026-12-14 19:35:50 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=38.2% remaining=21.80 MBs
+2026-12-14 19:35:55 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=42.3% remaining=20.35 MBs
+2026-12-14 19:36:00 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=46.1% remaining=19.01 MBs
+2026-12-14 19:36:05 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=51.9% remaining=16.97 MBs
+2026-12-14 19:36:10 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=60.3% remaining=14.03 MBs
+2026-12-14 19:36:14 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=66.5% remaining=11.84 MBs
+2026-12-14 19:36:19 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=71.9% remaining=9.94 MBs
+2026-12-14 19:36:24 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=76.4% remaining=8.33 MBs
+2026-12-14 19:36:29 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=82.2% remaining=6.28 MBs
+2026-12-14 19:36:34 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=86.5% remaining=4.76 MBs
+2026-12-14 19:36:39 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=91.7% remaining=2.93 MBs
+2026-12-14 19:36:42 INF image pull in progress name=ghcr.io/ossf/scorecard:v5.7.0 complete=96.2% remaining=1.36 MBs
+2026-12-14 19:36:47 INF done pulling images count=1 duration=1m54.6s
+2026-12-14 19:36:47 INF composed components successfully
+2026-12-14 19:36:47 INF generating SBOM
+2026-12-14 19:36:47 INF creating image SBOM reference=ghcr.io/ossf/scorecard:v5.7.0 count=1/1
+2026-12-14 19:36:51 INF writing package to disk path=zarf-package-scorecard-pilot-amd64-0.0.1.tar.zst
+exit code: 0
+$ zarf package inspect images zarf-package-scorecard-pilot-amd64-0.0.1.tar.zst --no-color
+2026-12-14 19:36:54 WRN package signature not verified; continuing reason=package is not signed - verification cannot be performed: no verification material available
+2026-12-14 19:36:54 WRN v1alpha1 packages are deprecated and do not have long-term support in Zarf v1.0; migrate to zarf.dev/v1beta1. package=scorecard-pilot
+- ghcr.io/ossf/scorecard:v5.7.0
+exit code: 0
+$ zarf package deploy zarf-package-scorecard-pilot-amd64-0.0.1.tar.zst --confirm --no-color
+2026-12-14 19:36:55 WRN package signature not verified; continuing reason=package is not signed - verification cannot be performed: no verification material available
+
+kind: ZarfPackageConfig
+metadata:
+  name: scorecard-pilot
+  version: 0.0.1
+  architecture: amd64
+  aggregateChecksum: c2904f2fbffd05c20b1c0e496a711cf2b3db4d2186d25f19a01f4b8815e143ab
+  allowNamespaceOverride: true
+build:
+  architecture: amd64
+  timestamp: Mon, 14 Dec 2026 19:36:51 +0000
+  version: v1.1.0
+  migrations:
+  - scripts-to-actions
+  - pluralize-set-variable
+  signed: false
+  provenanceFiles:
+  - checksums.txt
+components:
+- name: scorecard
+  required: true
+  manifests:
+  - name: scorecard-version
+    namespace: scorecard
+    files:
+    - job.yaml
+    template: false
+  images:
+  - ghcr.io/ossf/scorecard:v5.7.0
+2026-12-14 19:36:55 WRN v1alpha1 packages are deprecated and do not have long-term support in Zarf v1.0; migrate to zarf.dev/v1beta1. package=scorecard-pilot
+2026-12-14 19:36:55 INF starting deploy package=scorecard-pilot
+2026-12-14 19:36:55 INF waiting for cluster connection
+2026-12-14 19:36:55 INF deploying component name=scorecard
+2026-12-14 19:36:55 INF pushing image name=ghcr.io/ossf/scorecard:v5.7.0 count=1/1
+2026-12-14 19:36:57 INF done pushing images count=1 duration=1.4s
+2026-12-14 19:36:57 INF processing Helm chart name=raw-scorecard-pilot-scorecard-scorecard-version source=Zarf-generated
+2026-12-14 19:36:57 INF performing Helm install chart=raw-scorecard-pilot-scorecard-scorecard-version
+2026-12-14 19:36:57 INF running health checks chart=raw-scorecard-pilot-scorecard-scorecard-version
+exit code: 0
+$ kubectl get pods -n scorecard -o jsonpath={range .items[*]}{.status.containerStatuses[0].image}{"  "}{.status.containerStatuses[0].imageID}{"\n"}{end}
+127.0.0.1:31999/ossf/scorecard:v5.7.0-zarf-985342196  127.0.0.1:31999/ossf/scorecard@sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+exit code: 0
+$ kubectl logs -n scorecard job/scorecard-version
+         __  ____     ____    ___    ____    _____    ____      _      ____    ____
+        / / / ___|   / ___|  / _ \  |  _ \  | ____|  / ___|    / \    |  _ \  |  _ \
+       / /  \___ \  | |     | | | | | |_) | |  _|   | |       / _ \   | |_) | | | | |
+  _   / /    ___) | | |___  | |_| | |  _ <  | |___  | |___   / ___ \  |  _ <  | |_| |
+ (_) /_/    |____/   \____|  \___/  |_| \_\ |_____|  \____| /_/   \_\ |_| \_\ |____/
+./scorecard: OpenSSF Scorecard
+
+GitVersion:    v5.7.0
+GitCommit:     d7552fb3cdc05e9f6426177d3328887304fce554
+GitTreeState:  clean
+BuildDate:     1795013087
+GoVersion:     go1.27.4
+Compiler:      gc
+Platform:      linux/amd64
+
+exit code: 0
+$ echo index=sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f linux/amd64=sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+index=sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f linux/amd64=sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+exit code: 0

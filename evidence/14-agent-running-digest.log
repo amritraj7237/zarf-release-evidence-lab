@@ -1,0 +1,11 @@
+$ kubectl get pods -n zarf -l app=agent-hook -o jsonpath={range .items[*]}{.status.containerStatuses[0].imageID}{"\n"}{end}
+127.0.0.1:31999/zarf-dev/zarf/agent@sha256:cbc449bb4da007e3c86972adb56fae2def2bbd12dde38df41fc821e5b4ff4933
+127.0.0.1:31999/zarf-dev/zarf/agent@sha256:cbc449bb4da007e3c86972adb56fae2def2bbd12dde38df41fc821e5b4ff4933
+exit code: 0
+$ python3 /mnt/c/MY PERSONAL/Lfx/repos/zarf-release-evidence-lab/scripts/digests.py ghcr.io/zarf-dev/zarf/agent:v1.1.0
+index sha256:b993003e6a4d2958cd4bad27150e8af0e1f1f9eb91aefdaac734ff93a611f105
+linux/arm64 sha256:8b9ebd3344f27f4c9071d8299197a1ce930bdb7c0a3d8bd559a327246a3ff282
+linux/amd64 sha256:cbc449bb4da007e3c86972adb56fae2def2bbd12dde38df41fc821e5b4ff4933
+unknown/unknown sha256:7516f87a9d2f2af46423b23e6f4693666ae571f24e8a599ec81eaafaedb1a961
+unknown/unknown sha256:cc02551d924362583895b6989f1aa59cd871d2007d0746e7e27c0c764c9ceac7
+exit code: 0
