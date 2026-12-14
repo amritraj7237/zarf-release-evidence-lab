@@ -1,0 +1,50 @@
+$ zarf package deploy zarf-package-dos-games-amd64-1.3.0.tar.zst --key cosign.pub --verify --confirm
+Verified OK
+
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+metadata:
+  name: dos-games
+  description: Simple example to load classic DOS games into K8s in the airgap
+  version: 1.3.0
+  architecture: amd64
+build:
+  timestamp: Sun, 13 Dec 2026 21:04:06 +0000
+  architecture: amd64
+  version: v1.1.0
+  signed: true
+  versionRequirements:
+  - version: v0.71.0
+    reason: This package contains a bundle format signature which requires Zarf v0.71.0 or later
+  provenanceFiles:
+  - checksums.txt
+  - zarf.bundle.sig
+  aggregateChecksum: 7178c860b8d67b07d4ae32abf314ff9faf6010cfd18df8714f5a62c1cdbe3695
+components:
+- name: baseline
+  manifests:
+  - name: multi-games
+    namespace: dos-games
+    files:
+    - manifests/deployment.yaml
+    - manifests/service.yaml
+  images:
+  - name: ghcr.io/zarf-dev/doom-game:0.0.1
+attachments:
+  readme: readme.md
+  walkthrough: secrets.md
+2026-12-14 09:29:08 INF documentation available for this package - use 'zarf package inspect documentation' to view
+2026-12-14 09:29:08 INF starting deploy package=dos-games
+2026-12-14 09:29:08 INF waiting for cluster connection
+2026-12-14 09:29:08 INF deploying component name=baseline
+2026-12-14 09:29:09 INF pushing image name=ghcr.io/zarf-dev/doom-game:0.0.1 count=1/1
+2026-12-14 09:29:10 INF done pushing images count=1 duration=1.1s
+2026-12-14 09:29:10 INF processing Helm chart name=raw-dos-games-baseline-multi-games source=Zarf-generated
+2026-12-14 09:29:10 INF performing Helm install chart=raw-dos-games-baseline-multi-games
+2026-12-14 09:29:14 INF running health checks chart=raw-dos-games-baseline-multi-games
+
+     Connect Command    | Description               
+     zarf connect doom  | Play doom!!!              
+     zarf connect games | Play some old dos games 🦄
+
+exit code: 0

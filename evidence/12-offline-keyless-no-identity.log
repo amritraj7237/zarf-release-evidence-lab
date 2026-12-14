@@ -1,0 +1,6 @@
+# network: none (docker --network none)
+$ zarf package verify zarf-init-amd64-v1.1.0.tar.zst
+non-loopback interfaces: 0
+2026-12-14 11:12:40 INF verifying package source=zarf-init-amd64-v1.1.0.tar.zst
+2026-12-14 11:12:41 ERR package verification failed: signature verification failed: package was signed with keyless method; provide --certificate-identity + --certificate-oidc-issuer to verify: no verification material available
+exit code: 1

@@ -1,0 +1,7 @@
+$ zarf package verify zarf-package-dos-games-amd64-1.3.0.tar.zst --key cosign.pub
+2026-12-14 09:29:06 INF verifying package source=zarf-package-dos-games-amd64-1.3.0.tar.zst
+Verified OK
+2026-12-14 09:29:06 INF checksum verification status=PASSED
+2026-12-14 09:29:06 INF signature verification status=PASSED
+2026-12-14 09:29:06 INF verification complete status=SUCCESS
+exit code: 0

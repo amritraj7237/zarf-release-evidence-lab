@@ -1,0 +1,4 @@
+$ zarf package verify zarf-package-dos-games-amd64-1.3.0.tar.zst --key fake/fake.pub
+2026-12-14 09:29:07 INF verifying package source=zarf-package-dos-games-amd64-1.3.0.tar.zst
+2026-12-14 09:29:07 ERR package verification failed: signature verification failed: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+exit code: 1

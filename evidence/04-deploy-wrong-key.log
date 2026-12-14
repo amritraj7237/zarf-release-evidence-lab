@@ -1,0 +1,3 @@
+$ zarf package deploy zarf-package-dos-games-amd64-1.3.0.tar.zst --key fake/fake.pub --verify --confirm
+2026-12-14 09:29:15 ERR unable to load package: signature verification failed: failed to verify signature: could not verify message: invalid signature when validating ASN.1 encoded signature
+exit code: 1

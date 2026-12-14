@@ -1,0 +1,12 @@
+SBOM: sbom/dos-games/images/ghcr.io_zarf-dev_doom-game_0.0.1.json
+  image: ghcr.io/zarf-dev/doom-game:0.0.1
+  artifacts (packages): 0
+  manifestDigest: ''
+  repoDigests: []
+  imageID: sha256:4752b809555b8767401dfd39638f256c2373763a1f2cc421012301bb48481e6d
+SBOM: podinfo-check/sbom/podinfo-check/ghcr.io_stefanprodan_podinfo_6.4.0.json
+  image: ghcr.io/stefanprodan/podinfo:6.4.0
+  artifacts (packages): 110
+  manifestDigest: ''
+  repoDigests: []
+  imageID: sha256:92974acd1b7d5aec7654a2df3a310f97c56b7449fc5d042ba8442dbace9a0da6

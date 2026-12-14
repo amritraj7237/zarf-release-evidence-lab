@@ -1,0 +1,7 @@
+$ kubectl get pods,svc -n dos-games
+NAME                        READY   STATUS    RESTARTS   AGE
+pod/game-57b879b49b-2gng6   1/1     Running   0          6s
+
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/doom   ClusterIP   10.96.66.200   <none>        8000/TCP   6s
+service/game   ClusterIP   10.96.253.9    <none>        8000/TCP   6s

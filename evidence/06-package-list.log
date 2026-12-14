@@ -1,0 +1,7 @@
+$ zarf package list
+2026-12-14 09:29:17 INF waiting for cluster connection
+
+     Package   | Namespace Override | Version | Connectivity | Components                                                 
+     dos-games |                    | 1.3.0   | airgap       | [baseline]                                                 
+     init      |                    | v1.1.0  | airgap       | [zarf-injector zarf-seed-registry zarf-registry zarf-agent]
+

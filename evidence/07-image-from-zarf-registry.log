@@ -1,0 +1,2 @@
+$ kubectl get pods -n dos-games -o jsonpath={..image}
+127.0.0.1:31999/zarf-dev/doom-game:0.0.1-zarf-2650618839 127.0.0.1:31999/zarf-dev/doom-game:0.0.1-zarf-2650618839
