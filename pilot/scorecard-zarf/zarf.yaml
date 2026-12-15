@@ -1,0 +1,22 @@
+kind: ZarfPackageConfig
+metadata:
+  name: scorecard-with-index-evidence
+  version: 0.0.1
+  description: Scorecard v5.7.0 for amd64, plus the evidence needed to verify it offline
+components:
+  - name: scorecard
+    required: true
+    images:
+      - ghcr.io/ossf/scorecard:v5.7.0
+  - name: release-evidence
+    required: true
+    description: Signed index bytes, Sigstore bundle, trusted root and verifier (ZEP-0080 index evidence, by hand)
+    files:
+      - source: index.json
+        target: evidence/scorecard/index.json
+      - source: bundle-1.json
+        target: evidence/scorecard/bundle-1.json
+      - source: trusted_root.json
+        target: evidence/scorecard/trusted_root.json
+      - source: verify-index-evidence.sh
+        target: evidence/verify-index-evidence.sh

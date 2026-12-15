@@ -78,3 +78,21 @@ Method: anonymous registry API, 14 Dec 2026. A missing tag counts as "none".
 In both cases the pod runs the platform manifest, and the upstream signature is attached only to the index, which the package does not contain. An operator who checks the running digest finds nothing to verify. Proving that the running digest belongs to the signed release takes the index bytes plus the index signature: ZEP-0080's index-evidence artifact.
 
 Related work: the index-evidence discussion on [zarf-dev/proposals#81](https://github.com/zarf-dev/proposals/pull/81), including a BOMHort pilot by antcybersec.
+
+## 5. Closing the gap by hand: Scorecard verified offline with index evidence
+
+ZEP-0080 proposes carrying the signed index as an index-evidence artifact. To check that this is enough, I did the same thing by hand with today's Zarf.
+- [scripts/fetch_evidence.py](scripts/fetch_evidence.py) saves the Scorecard index **byte for byte** (810 bytes; its sha256 is the signed digest) and its Sigstore bundle from the referrers fallback tag. The bundle's in-toto statement has the index digest as subject.
+- [pilot/scorecard-zarf/zarf.yaml](pilot/scorecard-zarf/zarf.yaml) packages the amd64 image plus a `files` component with the index, the bundle, the Sigstore `trusted_root.json` and [a verifier](pilot/verify-index-evidence.sh).
+- [pilot/offline-from-package.sh](pilot/offline-from-package.sh) runs in `docker run --network none`. It opens the Zarf package and runs the four evidence-consumption steps from ZEP-0080: verify the index signature, check the index bytes, follow the index to the amd64 digest, and compare it with the digest running in the cluster.
+
+| Case | Result |
+|---|---|
+| Evidence from the package, running digest `sha256:69be4ad6…` | **PASS**: the running image is the amd64 member of the signed index `sha256:70b14bcf…` |
+| Index bytes changed by one character | FAIL: "provided artifact digests do not match digests in statement" |
+| Wrong signer identity | FAIL: SAN is `https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0` |
+| A digest that is not the amd64 member (arm64) | FAIL |
+
+Log: [evidence/18-scorecard-offline-index-evidence.log](evidence/18-scorecard-offline-index-evidence.log).
+
+What travelled: 810 bytes of index, a 10 KB bundle and a 7 KB trusted root. The other platform's image (arm64) stayed out of the package.

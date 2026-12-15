@@ -1,0 +1,48 @@
+non-loopback interfaces: 0
+evidence found in the package:
+  ev/release-evidence/files/3/verify-index-evidence.sh
+  ev/release-evidence/files/1/bundle-1.json
+  ev/release-evidence/files/2/trusted_root.json
+  ev/release-evidence/files/0/index.json
+
+######## A. evidence from the package, running digest
+== 1. index signature (Sigstore bundle, trusted root from the package, no network)
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Verified OK
+== 2. saved index bytes
+index digest: sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f
+== 3. platform linux/amd64 in the signed index
+platform digest: sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+== 4. running digest
+running digest:  sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+PASS: the running image is the linux/amd64 member of the signed index sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f
+exit code: 0
+
+######## B. negative: index bytes changed by one character
+== 1. index signature (Sigstore bundle, trusted root from the package, no network)
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Error: failed to verify signature: provided artifact digests do not match digests in statement
+error during command execution: failed to verify signature: provided artifact digests do not match digests in statement
+FAIL: index signature did not verify
+exit code: 1
+
+######## C. negative: wrong signer identity
+== 1. index signature (Sigstore bundle, trusted root from the package, no network)
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Error: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github.com/zarf-dev/", got "https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0"
+error during command execution: failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value to match regex "^https://github.com/zarf-dev/", got "https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0"
+FAIL: index signature did not verify
+exit code: 1
+
+######## D. negative: a digest that is not the amd64 member (the arm64 one)
+== 1. index signature (Sigstore bundle, trusted root from the package, no network)
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Verified OK
+== 2. saved index bytes
+index digest: sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f
+== 3. platform linux/amd64 in the signed index
+platform digest: sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37
+== 4. running digest
+running digest:  sha256:3932657742a6d207ee07376c77b45d90b5af9435c730ab904ff4f3832c27c3dd
+FAIL: running digest is not the linux/amd64 member of the signed index
+exit code: 1
