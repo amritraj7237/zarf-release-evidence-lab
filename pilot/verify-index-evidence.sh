@@ -6,6 +6,7 @@
 #   3. follow the index to the platform-manifest digest
 #   4. check that this is the digest being run
 # Usage: verify-index-evidence.sh EVIDENCE_DIR IDENTITY_REGEXP RUNNING_DIGEST [PLATFORM]
+# For key-signed images set KEY=/path/to/cosign.pub (IDENTITY_REGEXP is then ignored).
 set -u
 EV=$1; ID=$2; RUNNING=$3; PLATFORM=${4:-linux/amd64}
 ISSUER=https://token.actions.githubusercontent.com
@@ -16,7 +17,7 @@ cosign verify-blob-attestation \
   --bundle "$EV/bundle-1.json" --new-bundle-format \
   --type https://sigstore.dev/cosign/sign/v1 \
   --trusted-root "$EV/trusted_root.json" \
-  --certificate-identity-regexp "$ID" --certificate-oidc-issuer "$ISSUER" \
+  $( [ -n "${KEY:-}" ] && echo "--key $KEY" || echo "--certificate-identity-regexp $ID --certificate-oidc-issuer $ISSUER" ) \
   "$EV/index.json" 2>&1 || fail "index signature did not verify"
 
 echo "== 2. saved index bytes"

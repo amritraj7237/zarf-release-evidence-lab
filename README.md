@@ -73,7 +73,7 @@ Method: anonymous registry API, 14 Dec 2026. A missing tag counts as "none".
 | Image | At the index digest | At the running linux/amd64 digest | Log |
 |---|---|---|---|
 | Scorecard v5.7.0 | **Verified** (identity `^https://github.com/ossf/scorecard/`, GitHub Actions issuer) | `no signatures found` | [17](evidence/17-scorecard-cosign.log) |
-| Zarf agent v1.1.0 | not verified: cosign reported `failed to verify log inclusion: transparency log certificate does not match`. I have not worked out the cause yet, so I draw no conclusion from it | `no signatures found` | [15](evidence/15-agent-cosign.log) |
+| Zarf agent v1.1.0 | fails with a keyless identity (`transparency log certificate does not match`). **Verifies with `--key https://zarf.dev/cosign.pub`.** See section 6 | `no signatures found` | [15](evidence/15-agent-cosign.log), [19](evidence/19-agent-key-signed.log) |
 
 In both cases the pod runs the platform manifest, and the upstream signature is attached only to the index, which the package does not contain. An operator who checks the running digest finds nothing to verify. Proving that the running digest belongs to the signed release takes the index bytes plus the index signature: ZEP-0080's index-evidence artifact.
 
@@ -96,3 +96,16 @@ ZEP-0080 proposes carrying the signed index as an index-evidence artifact. To ch
 Log: [evidence/18-scorecard-offline-index-evidence.log](evidence/18-scorecard-offline-index-evidence.log).
 
 What travelled: 810 bytes of index, a 10 KB bundle and a 7 KB trusted root. The other platform's image (arm64) stayed out of the package.
+
+## 6. One release, two kinds of trust material
+
+The agent "failure" in section 4 was my mistake, and it turned up something useful. The agent bundle has no certificate, only a `publicKey` hint. That hint is the SHA-256 of Zarf's `cosign.pub` (`Yb7JFJqV…`, also served at `https://zarf.dev/cosign.pub`). In `.github/workflows/release.yml` the step "Zarf Agent: Sign the Image" runs `cosign sign --key awskms:///…` on `agent@$ZARF_AGENT_IMAGE_DIGEST`, which is the index digest.
+
+So a Zarf v1.1.0 consumer needs two different pieces of trust material:
+
+| Artifact | Signing | What the consumer needs | Documented where |
+|---|---|---|---|
+| init package | keyless | identity `publish-v1beta1-init-package.yml` + GitHub Actions issuer | RELEASES.md "Verifying the Init Package", but with the `release.yml` identity (zarf-dev/zarf#5743) |
+| agent image | AWS KMS key, **index digest only** | `zarf.dev/cosign.pub` + the index bytes, because the amd64 digest that runs has no signature | not found in RELEASES.md or the docs site |
+
+With the key and the saved index, the running agent verifies offline (`--network none`, [log 19](evidence/19-agent-key-signed.log)): **PASS** for `sha256:cbc449bb…`, the linux/amd64 member of the signed index `sha256:b993003e…`. With the keyless identity instead of the key, it fails.

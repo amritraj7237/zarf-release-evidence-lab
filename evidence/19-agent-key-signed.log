@@ -1,0 +1,26 @@
+interfaces: 0
+== keyless identity (what I tried before)
+Error: failed to verify log inclusion: transparency log certificate does not match
+error during command execution: failed to verify log inclusion: transparency log certificate does not match
+exit 0
+== Zarf cosign.pub
+Verified OK
+sha256 index: b993003e6a4d2958
+interfaces: 0
+######## Zarf agent v1.1.0, key from zarf.dev/cosign.pub, running digest from the cluster
+== 1. index signature (Sigstore bundle, trusted root from the package, no network)
+Flag --new-bundle-format has been deprecated, this will be the only supported format in future versions
+Verified OK
+== 2. saved index bytes
+index digest: sha256:b993003e6a4d2958cd4bad27150e8af0e1f1f9eb91aefdaac734ff93a611f105
+== 3. platform linux/amd64 in the signed index
+platform digest: sha256:cbc449bb4da007e3c86972adb56fae2def2bbd12dde38df41fc821e5b4ff4933
+== 4. running digest
+running digest:  sha256:cbc449bb4da007e3c86972adb56fae2def2bbd12dde38df41fc821e5b4ff4933
+PASS: the running image is the linux/amd64 member of the signed index sha256:b993003e6a4d2958cd4bad27150e8af0e1f1f9eb91aefdaac734ff93a611f105
+exit code: 0
+
+######## same, with the keyless identity from the init package docs instead of the key
+error during command execution: failed to verify log inclusion: transparency log certificate does not match
+FAIL: index signature did not verify
+exit code: 0
